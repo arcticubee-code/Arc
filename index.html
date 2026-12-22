@@ -16,8 +16,8 @@
       --text-dark: #4A3B3C;
       --text-muted: #8C7375;
       --accent-rose: #B5727E;
-      --sage-green: #677861;
-      --sage-hover: #586852;
+      --sage-green: #AAB9A3;
+      --sage-hover: #98A890;
       --no-pink-light: #DF9CA8;
       --no-pink-dark: #C26B7A;
     }
@@ -73,7 +73,7 @@
       height: 185px;
       pointer-events: none;
       z-index: 3;
-      opacity: 0.92;
+      opacity: 0.78;
     }
 
     .floral-bl {
@@ -84,7 +84,7 @@
       height: 185px;
       pointer-events: none;
       z-index: 3;
-      opacity: 0.92;
+      opacity: 0.78;
       transform: rotate(180deg);
     }
 
@@ -200,14 +200,14 @@
       text-transform: uppercase;
       border-radius: 3px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(103, 120, 97, 0.28);
+      box-shadow: 0 5px 12px rgba(120, 140, 110, 0.13);
       transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
       z-index: 10;
     }
 
     .btn-yes:hover {
       background-color: var(--sage-hover);
-      box-shadow: 0 8px 20px rgba(103, 120, 97, 0.35);
+      box-shadow: 0 6px 14px rgba(120, 140, 110, 0.18);
     }
 
     /* Dodging NO button positioned inside the card frame */
@@ -240,7 +240,7 @@
     }
 
     .btn-no.merged-on-yes {
-      box-shadow: 0 4px 14px rgba(103, 120, 97, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 12px rgba(120, 140, 110, 0.22), inset 0 2px 5px rgba(255, 255, 255, 0.55);
     }
 
     /* ================= SCREEN 2: PLANNER ================= */
@@ -348,10 +348,10 @@
     }
 
     .cal-day.selected {
-      background-color: #EAD2D6;
+      background-color: #F3E2E6;
       color: var(--text-dark);
       font-weight: 600;
-      box-shadow: inset 0 0 0 1px #CFA5AD;
+      box-shadow: inset 0 0 0 1px #DDB9C1;
     }
 
     .cal-day.empty {
@@ -424,10 +424,10 @@
     }
 
     .option-card.selected {
-      border: 1.5px solid #B5727E;
-      background-color: #F5E6E9;
+      border: 1.5px solid #D5AAB4;
+      background-color: #F8EEF0;
       font-weight: 600;
-      box-shadow: 0 3px 10px rgba(181, 114, 126, 0.12);
+      box-shadow: 0 2px 7px rgba(181, 114, 126, 0.07);
     }
 
     .btn-confirm {
@@ -443,7 +443,7 @@
       text-transform: uppercase;
       border-radius: 3px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(103, 120, 97, 0.25);
+      box-shadow: 0 5px 12px rgba(120, 140, 110, 0.13);
       transition: background-color 0.2s ease;
     }
 
@@ -718,10 +718,10 @@ body.shared-invite .invitation-box {
         <div class="tiny-rose-icon">❧ ♥ ❧</div>
         <h1 class="main-heading">Will you go out<br><em>with me?</em></h1>
         <p class="tease-subtitle" id="teaseSubtitle">Say yes to a little adventure with me ✨</p>
-        <button class="btn-yes" id="btnYes">YES, I WILL</button>
+        <button class="btn-yes" id="btnYes">Yes, I will</button>
       </div>
 
-      <button class="btn-no" id="btnNo">NO</button>
+      <button class="btn-no" id="btnNo">No</button>
     </section>
 
     <!-- ==================== SCREEN 2: DATE PLANNER ==================== -->
@@ -785,7 +785,7 @@ body.shared-invite .invitation-box {
         </div>
       </div>
 
-      <button class="btn-confirm" id="btnConfirm">CONFIRM OUR DATE</button>
+      <button class="btn-confirm" id="btnConfirm">Confirm our date</button>
     </section>
 
     <!-- ==================== SCREEN 3: FINAL INVITATION ==================== -->
@@ -820,7 +820,7 @@ body.shared-invite .invitation-box {
 
   <div>
     <button class="btn-change-plans" id="btnChangePlans">
-      Change our Plan..
+      Change our plans
     </button>
   
   <script>
@@ -1125,7 +1125,7 @@ let selectedDate = new Date(
       canvas.width = cardFrame.clientWidth;
       canvas.height = cardFrame.clientHeight;
 
-      const colors = ['#E5C7CD', '#B5727E', '#677861', '#F2D1D5', '#D9A5AE'];
+      const colors = ['#E5C7CD', '#B5727E', '#AAB9A3', '#F2D1D5', '#D9A5AE'];
       const particles = Array.from({ length: 45 }, () => ({
         x: Math.random() * canvas.width,
         y: -10 - Math.random() * 80,
