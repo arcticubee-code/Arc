@@ -250,11 +250,11 @@
     }
 
     .red-heart-badge {
-      text-align: center;
-      font-size: 26px;
-      margin: 8px 0 4px;
-      filter: saturate(0.85) brightness(1.06) drop-shadow(0 3px 8px rgba(229, 152, 172, 0.35));
-    }
+  text-align: center;
+  font-size: 25px;
+  margin: 8px 0 4px;
+  color: #B5727E;
+}
 
     .sub-italic {
       font-family: 'Cormorant Garamond', serif;
@@ -573,6 +573,59 @@
       pointer-events: none;
       z-index: 20;
     }
+    /* WhatsApp Message Card */
+.message-card {
+  width: 100%;
+  border: 1px solid var(--border-inner);
+  background: rgba(255, 253, 250, 0.85);
+  padding: 16px 12px;
+  margin: 8px 0 14px;
+  text-align: center;
+  box-shadow: 0 5px 16px rgba(74, 59, 60, 0.04);
+}
+
+.message-flower {
+  color: var(--accent-rose);
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.message-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+
+.message-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.message-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.whatsapp-btn {
+  background: #F5E6E9;
+  color: var(--accent-rose);
+  border: 1px solid var(--border-pink);
+  padding: 9px 15px;
+  border-radius: 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
   </style>
 </head>
 <body>
@@ -639,7 +692,7 @@
       <div>
         <div class="eyebrow">THE HAPPY DETAILS</div>
         <div class="divider-line"></div>
-        <div class="red-heart-badge">🩷</div>
+        <div class="red-heart-badge">❀</div>
         <h2 class="main-heading" style="text-align:center; font-size: 31px; margin-bottom: 4px;">
           Yay — it's <em>a date!</em>
         </h2>
@@ -723,7 +776,19 @@
           "Quiet aisles, shared pages, and the sweetest company right beside me."
         </p>
       </div>
+<!-- WhatsApp Message Card -->
+<div class="message-card">
+  <div class="message-flower">❀</div>
+  <div class="message-label">A LITTLE NOTE FOR YOU</div>
 
+  <h3>A little hello, just for you.</h3>
+
+  <p>I'd love to hear from you. ♡</p>
+
+  <button class="whatsapp-btn" onclick="notifyWhatsApp()">
+    Send me a little note ♡
+  </button>
+</div>
       <div>
         <button class="btn-change-plans" id="btnChangePlans">Change our plans</button>
       </div>
@@ -1064,6 +1129,17 @@
 
     // Initialize Calendar
     renderCalendar();
+    // ================= WHATSAPP NOTIFICATION =================
+function notifyWhatsApp() {
+  const phone = "6282283260604";
+
+  const message = "Someone just confirmed our little date. ♡";
+
+  const whatsappURL =
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
+}
   </script>
 </body>
 </html>
