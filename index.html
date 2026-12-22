@@ -626,6 +626,43 @@
   cursor: pointer;
   letter-spacing: 0.5px;
 }
+  /* SHARED LINK: SHOW INVITATION BOX ONLY */
+body.shared-invite {
+  padding: 0;
+  min-height: 100vh;
+  align-items: flex-start;
+  background: #FDFBF7;
+}
+
+body.shared-invite .card-frame {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 100vh;
+  max-width: 100%;
+  background: #FDFBF7;
+}
+
+body.shared-invite .inner-border,
+body.shared-invite .floral-tr,
+body.shared-invite .floral-bl,
+body.shared-invite .heart-deco,
+body.shared-invite #confetti-canvas {
+  display: none;
+}
+
+body.shared-invite #screen-3 {
+  padding: 24px;
+  justify-content: center;
+}
+
+body.shared-invite #screen-3 > *:not(.invitation-box) {
+  display: none;
+}
+
+body.shared-invite .invitation-box {
+  margin: 0;
+}
   </style>
 </head>
 <body>
@@ -783,7 +820,7 @@
 
   <div>
     <button class="btn-change-plans" id="btnChangePlans">
-      Change our Plane
+      Change our Plan..
     </button>
   
   <script>
@@ -1122,6 +1159,7 @@
     renderCalendar();
     // ================= WHATSAPP NOTIFICATION =================
 // WHATSAPP SHARE FINAL INVITATION
+
 function notifyWhatsApp() {
   const phone = "6282283260604";
 
@@ -1130,12 +1168,25 @@ function notifyWhatsApp() {
   inviteURL.hash = "";
 
   inviteURL.searchParams.set("invite", "1");
-  inviteURL.searchParams.set("date", document.getElementById("finalDateText").innerText);
-  inviteURL.searchParams.set("time", document.getElementById("finalTimeText").innerText);
-  inviteURL.searchParams.set("activity", document.getElementById("finalActivityText").innerText);
-  inviteURL.searchParams.set("quote", document.getElementById("finalQuoteText").innerText.trim());
+  inviteURL.searchParams.set(
+    "date",
+    document.getElementById("finalDateText").innerText
+  );
+  inviteURL.searchParams.set(
+    "time",
+    document.getElementById("finalTimeText").innerText
+  );
+  inviteURL.searchParams.set(
+    "activity",
+    document.getElementById("finalActivityText").innerText
+  );
+  inviteURL.searchParams.set(
+    "quote",
+    document.getElementById("finalQuoteText").innerText.trim()
+  );
 
-  const message = "A little invitation for you ♡\n\n" + inviteURL.toString();
+  const message =
+    "A little invitation for you ♡\n\n" + inviteURL.toString();
 
   window.open(
     "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
@@ -1143,14 +1194,23 @@ function notifyWhatsApp() {
   );
 }
 
-// OPEN FINAL CARD DIRECTLY FROM SHARED LINK
+// DISPLAY ONLY THE INVITATION BOX FROM SHARED LINK
 const params = new URLSearchParams(window.location.search);
 
 if (params.get("invite") === "1") {
-  document.getElementById("finalDateText").innerText = params.get("date") || "";
-  document.getElementById("finalTimeText").innerText = params.get("time") || "";
-  document.getElementById("finalActivityText").innerText = params.get("activity") || "";
-  document.getElementById("finalQuoteText").innerText = params.get("quote") || "";
+  document.body.classList.add("shared-invite");
+
+  document.getElementById("finalDateText").innerText =
+    params.get("date") || "";
+
+  document.getElementById("finalTimeText").innerText =
+    params.get("time") || "";
+
+  document.getElementById("finalActivityText").innerText =
+    params.get("activity") || "";
+
+  document.getElementById("finalQuoteText").innerText =
+    params.get("quote") || "";
 
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
