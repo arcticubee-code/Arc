@@ -1004,9 +1004,15 @@ body.shared-invite .invitation-box {
       "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
     ];
 
-    let currentYear = 2026;
-    let currentMonth = 10; // November (0-indexed)
-    let selectedDate = new Date(2026, 10, 24);
+    const today = new Date();
+
+let currentYear = today.getFullYear();
+let currentMonth = today.getMonth();
+let selectedDate = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate()
+);
     let selectedActivity = "Library date";
 
     const calMonthTitle = document.getElementById('calMonthTitle');
