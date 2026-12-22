@@ -753,48 +753,39 @@
 
     <!-- ==================== SCREEN 3: FINAL INVITATION ==================== -->
     <section id="screen-3" class="screen">
-      <div class="invite-header">
-        <div class="tiny-rose-icon" style="margin-bottom: 6px;">❧ ♥ ❧</div>
-        <div class="eyebrow">THIS IS REALLY HAPPENING</div>
-        <h2 class="invite-title">A date, <em>with you.</em></h2>
-      </div>
-
-      <div class="invitation-box">
-        <span class="box-flower-tl">✿</span>
-        <span class="box-flower-br">✿</span>
-
-        <div class="invite-eyebrow">YOU ARE CORDIALLY INVITED</div>
-        <div class="invite-subhead">To our little date</div>
-
-        <div class="invite-details">
-          <div id="finalDateText">Tuesday, November 24,<br>2026</div>
-          <div id="finalTimeText">6:00 PM</div>
-          <div class="invite-activity" id="finalActivityText">Library date</div>
-        </div>
-
-        <p class="invite-quote" id="finalQuoteText">
-          "Quiet aisles, shared pages, and the sweetest company right beside me."
-        </p>
-      </div>
-<!-- WhatsApp Message Card -->
-<div class="message-card">
-  <div class="message-flower">❀</div>
-  <div class="message-label">A LITTLE NOTE FOR YOU</div>
-
-  <h3>A little hello, just for you.</h3>
-
-  <p>I'd love to hear from you. ♡</p>
-
-  <button class="whatsapp-btn" onclick="notifyWhatsApp()">
-    Send me a little note ♡
-  </button>
-</div>
-      <div>
-        <button class="btn-change-plans" id="btnChangePlans">Change our plans</button>
-      </div>
-    </section>
+  <div class="invite-header">
+    <div class="tiny-rose-icon" style="margin-bottom: 6px;">❧ ♥ ❧</div>
+    <div class="eyebrow">THIS IS REALLY HAPPENING</div>
+    <h2 class="invite-title">A date, <em>with you.</em></h2>
   </div>
 
+  <div class="invitation-box">
+    <span class="box-flower-tl">✿</span>
+    <span class="box-flower-br">✿</span>
+
+    <div class="invite-eyebrow">YOU ARE CORDIALLY INVITED</div>
+    <div class="invite-subhead">To our little date</div>
+
+    <div class="invite-details">
+      <div id="finalDateText">Tuesday, November 24,<br>2026</div>
+      <div id="finalTimeText">6:00 PM</div>
+      <div class="invite-activity" id="finalActivityText">Library date</div>
+    </div>
+
+    <p class="invite-quote" id="finalQuoteText">
+      "Quiet aisles, shared pages, and the sweetest company right beside me."
+    </p>
+  </div>
+
+  <button class="whatsapp-btn" onclick="notifyWhatsApp()">
+    Let him know
+  </button>
+
+  <div>
+    <button class="btn-change-plans" id="btnChangePlans">
+      Send me a little note ♡
+    </button>
+  
   <script>
     // ================= 1. DODGING "NO" BUTTON ACROSS FULL CARD =================
     const cardFrame = document.getElementById('cardFrame');
